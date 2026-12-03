@@ -1,0 +1,267 @@
+.credential-section {
+  background: var(--panel);
+}
+.credential-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 35px;
+  align-items: start;
+  margin-bottom: 38px;
+}
+.credential-head p {
+  max-width: 420px;
+  font-size: 15px;
+}
+.credential-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  align-items: start;
+}
+.credential {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0 20px;
+  min-width: 0;
+}
+.credential summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 40px 1fr 16px;
+  gap: 15px;
+  padding: 24px 0;
+  cursor: pointer;
+}
+.credential summary::-webkit-details-marker {
+  display: none;
+}
+.credential summary:hover .credential-name {
+  color: var(--blue);
+}
+.issuer-logo {
+  object-fit: contain;
+  align-self: center;
+}
+.credential-name {
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+  letter-spacing: -0.01em;
+}
+.credential-issuer {
+  display: block;
+  font-size: 13px;
+  color: #725731;
+  margin-top: 7px;
+}
+.credential-chevron {
+  font-size: 20px;
+  color: #88714e;
+  align-self: center;
+}
+.credential[open] .credential-chevron {
+  transform: rotate(45deg);
+}
+.credential p {
+  font-size: 13px;
+  padding: 0 0 24px 55px;
+  line-height: 1.8;
+}
+.credential summary:focus-visible {
+  outline: 3px solid #866733;
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+@media (max-width: 1100px) {
+  .credential summary {
+    min-height: 145px;
+  }
+  .credential-name {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .credential-head {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .credential-head p {
+    margin-top: 17px;
+  }
+  .credential-list {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .credential summary {
+    min-height: 116px;
+    grid-template-columns: 35px 1fr 14px;
+    gap: 13px;
+    padding: 22px 0;
+  }
+  .issuer-logo {
+    width: 35px;
+    height: 35px;
+  }
+  .credential-name {
+    font-size: 14px;
+  }
+  .credential-issuer {
+    font-size: 12px;
+  }
+  .credential p {
+    padding-left: 48px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .credential {
+    padding: 0 16px;
+  }
+}
+#certifications h2.certifications-display-title {
+  font-family: Display, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(42px, 4.8vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.credential-section.section {
+  padding-top: 62px;
+  padding-bottom: 55px;
+}
+.credential-head {
+  margin-bottom: 26px;
+}
+.credential-list {
+  gap: 0 38px;
+}
+.credential-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.credential {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.credential summary {
+  grid-template-columns: 32px minmax(0, 1fr) 16px;
+  gap: 14px;
+  min-height: 92px;
+  padding: 17px 0;
+  align-items: center;
+}
+.issuer-logo {
+  width: 32px;
+  height: 32px;
+}
+.credential-name {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.credential-issuer {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.credential-chevron {
+  font-size: 19px;
+}
+.credential-body {
+  padding: 0 20px 18px 46px;
+}
+.credential .credential-body p {
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .credential-section.section {
+    padding-top: 42px;
+    padding-bottom: 38px;
+  }
+  .credential-head {
+    margin-bottom: 18px;
+  }
+  .credential-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .credential-column {
+    display: contents;
+  }
+  .credential {
+    order: var(--credential-order);
+    width: 100%;
+    min-width: 0;
+  }
+  .credential summary > span {
+    min-width: 0;
+  }
+  .credential-name,
+  .credential-issuer {
+    overflow-wrap: anywhere;
+  }
+  .credential summary {
+    min-height: 86px;
+    padding: 15px 0;
+    grid-template-columns: 28px minmax(0, 1fr) 14px;
+    gap: 12px;
+  }
+  .issuer-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .credential-name {
+    font-size: 13px;
+  }
+  .credential-issuer {
+    font-size: 12px;
+  }
+  .credential-body {
+    padding-left: 40px;
+    padding-right: 4px;
+  }
+}
+@media (max-width: 760px) {
+  .credential-chevron {
+    width: 14px;
+    line-height: 20px;
+    text-align: center;
+    font-size: 0;
+  }
+  .credential-chevron::before {
+    content: "+";
+    font-size: 19px;
+  }
+  .credential[open] .credential-chevron {
+    transform: none;
+  }
+  .credential[open] .credential-chevron::before {
+    content: "×";
+  }
+}
+.cert-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) var(--d, 0ms);
+}
+.cert-reveal.cert-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

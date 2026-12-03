@@ -25,7 +25,7 @@ Fadel Moussa is a full-stack developer experienced in building web applications,
 - [Projects](https://fadelprofile.vercel.app/#projects): Selected software and web development projects.
 - [Education](https://fadelprofile.vercel.app/#education): Education and professional training.
 - [Contact](https://fadelprofile.vercel.app/#contactme): Contact form and professional profiles.
-- [Privacy Policy](https://fadelprofile.vercel.app/privacy.html): Information about contact-form data handling.
+- [Privacy Policy](https://fadelprofile.vercel.app/privacy): Information about contact-form data handling.
 
 ## Technologies
 
