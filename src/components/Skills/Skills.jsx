@@ -1,8 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 export default function Skills() {
   const sectionRef = useRef(null);
+  const [active, setActive] = useState(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Reset only skill items so each tab visit replays its existing reveal.
+    sectionRef.current
+      ?.querySelectorAll(".focus-panel .sk-reveal")
+      .forEach((el) => el.classList.remove("sk-visible"));
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -31,9 +36,7 @@ export default function Skills() {
       .forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
-
-  const [active, setActive] = useState(0);
+  }, [active]);
   const handleTabKey = (event) => {
     const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
     if (!keys.includes(event.key)) return;

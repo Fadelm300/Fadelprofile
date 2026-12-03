@@ -2437,3 +2437,28 @@ h3 {
     content: "×";
   }
 }
+
+@media (max-width: 760px) {
+  .skills-section .focus-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    align-items: center;
+  }
+  .skills-section .focus-tabs button {
+    min-width: 0;
+    padding: 10px 4px;
+    font-size: clamp(10px, 2.7vw, 12px);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .skills-section .focus-tabs button:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding-inline: 12px;
+  }
+  .skills-section .fullstack-columns > div + div {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+}
