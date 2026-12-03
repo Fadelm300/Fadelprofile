@@ -9,32 +9,66 @@ const NavBar = () => {
 
   useEffect(() => {
     let frameId = null;
+    let disposed = false;
+    const sections = [...document.querySelectorAll("main > section[id]")];
 
     const updateScrolledState = () => {
-      setScrolled(window.scrollY > 20);
-      const sections = [...document.querySelectorAll("main > section[id]")];
-      const current = sections
-        .filter((section) => section.getBoundingClientRect().top <= 150)
-        .at(-1);
-      if (current) setActive(current.id);
       frameId = null;
+      setScrolled(window.scrollY > 20);
+      const viewportBottom = window.innerHeight;
+      const viewportTop =
+        document.querySelector(".site-header")?.getBoundingClientRect()
+          .bottom ?? 0;
+      let current = sections[0];
+      let largestVisibleArea = 0;
+
+      for (const section of sections) {
+        const bounds = section.getBoundingClientRect();
+        const visibleArea = Math.max(
+          0,
+          Math.min(bounds.bottom, viewportBottom) -
+            Math.max(bounds.top, viewportTop),
+        );
+        if (visibleArea > largestVisibleArea) {
+          largestVisibleArea = visibleArea;
+          current = section;
+        }
+      }
+
+      // A short final section still becomes active when the page reaches its end.
+      if (
+        window.scrollY > 0 &&
+        window.scrollY + viewportBottom >=
+          document.documentElement.scrollHeight - 2
+      ) {
+        current = sections.at(-1);
+      }
+      if (current) setActive(current.id);
     };
 
-    const onScroll = () => {
-      if (frameId === null) {
+    const scheduleUpdate = () => {
+      if (!disposed && frameId === null) {
         frameId = window.requestAnimationFrame(updateScrolledState);
       }
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("load", scheduleUpdate);
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    sections.forEach((section) => resizeObserver.observe(section));
+    document.fonts?.ready.then(scheduleUpdate);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-
-      if (frameId !== null) {
-        window.cancelAnimationFrame(frameId);
-      }
+      disposed = true;
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+      window.removeEventListener("load", scheduleUpdate);
+      resizeObserver.disconnect();
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
   }, []);
 
