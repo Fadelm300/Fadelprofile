@@ -72,11 +72,11 @@ export default function Projects() {
                 <span>Live website</span>
               </div>
               <img
-                src="/refined/insightboard-dashboard-v2.webp"
+                src="/refined/insightboard-dashboard-v3.webp"
                 alt="InsightBoard CRM dashboard screenshot"
                 className=""
-                width="1525"
-                height="952"
+                width="1518"
+                height="954"
                 loading="lazy"
               />
             </a>
