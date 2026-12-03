@@ -18,7 +18,16 @@ export const sendContactMessage = async (data) => {
       throw new Error("Invalid JSON response from server");
     }
 
-    if (!res.ok) throw new Error(result.error || "Failed to send message");
+    if (!res.ok || result?.error) {
+      throw new Error(result?.error || "Failed to send message");
+    }
+    if (
+      result?.success !== true ||
+      typeof result.messageId !== "string" ||
+      !result.messageId.trim()
+    ) {
+      throw new Error("Could not confirm that your message was submitted.");
+    }
 
     return { success: true, message: result.message };
   } catch (error) {
