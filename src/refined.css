@@ -2359,6 +2359,7 @@ h3 {
   .credential-list {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
   }
   .credential-column {
@@ -2366,6 +2367,15 @@ h3 {
   }
   .credential {
     order: var(--credential-order);
+    width: 100%;
+    min-width: 0;
+  }
+  .credential summary > span {
+    min-width: 0;
+  }
+  .credential-name,
+  .credential-issuer {
+    overflow-wrap: anywhere;
   }
   .credential summary {
     min-height: 86px;
@@ -2406,5 +2416,24 @@ h3 {
   }
   .additional-certificates h3 {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .credential-chevron {
+    width: 14px;
+    line-height: 20px;
+    text-align: center;
+    font-size: 0;
+  }
+  .credential-chevron::before {
+    content: "+";
+    font-size: 19px;
+  }
+  .credential[open] .credential-chevron {
+    transform: none;
+  }
+  .credential[open] .credential-chevron::before {
+    content: "×";
   }
 }
