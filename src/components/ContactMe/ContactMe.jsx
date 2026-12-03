@@ -1,66 +1,8 @@
-import React, { useState, useEffect, useRef } from "react";
 import "./ContactMe.css";
+import { useState, useEffect, useRef } from "react";
 import { sendContactMessage } from "../../controllers/contactController";
-import linkedinIcon from "../../assets/icons/linkedin.png";
-import githubIcon from "../../assets/icons/github.png";
-import communicationIcon from "../../assets/icons/communication.webp";
-
-
-const ContactLinks = ({ variant }) => {
-  const blockDelay  = variant === "desktop" ? "260ms" : "520ms";
-
-  return (
-    <div
-      className={`cm-reveal cm-links-block cm-links-block--${variant}`}
-      style={{ "--d": blockDelay }}
-    >
-      <nav className="cm-links" aria-label="Contact links">
-
-        <a
-          href="mailto:fadel.m200@gmail.com"
-          className="cm-link cm-link--stagger-1"
-        >
-          <span className="cm-link-icon">
-            <img src={communicationIcon} alt="" width={64} height={64} loading="lazy" decoding="async" aria-hidden="true" />
-          </span>
-          <span className="cm-link-label">fadel.m200@gmail.com</span>
-          <span className="cm-link-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/fadel-mohammad-b70662151"
-          className="cm-link cm-link--stagger-2"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span className="cm-link-icon">
-            <img src={linkedinIcon} alt="" width={32} height={33} loading="lazy" decoding="async" aria-hidden="true" />
-          </span>
-          <span className="cm-link-label">LinkedIn</span>
-          <span className="cm-link-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href="https://github.com/Fadelm300"
-          className="cm-link cm-link--stagger-3"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span className="cm-link-icon">
-            <img src={githubIcon} alt="" width={32} height={33} loading="lazy" decoding="async" aria-hidden="true" />
-          </span>
-          <span className="cm-link-label">GitHub</span>
-          <span className="cm-link-arrow" aria-hidden="true">↗</span>
-        </a>
-
-      </nav>
-
-      <p className="cm-copy">© {new Date().getFullYear()} Fadel Moussa. All rights reserved. <a className="cm-privacy-link" href="/privacy.html">Privacy Policy</a></p>
-    </div>
-  );
-};
-
-const MESSAGE_LINK_PATTERN = /\b(?:https?:\/\/|www\.|(?:[a-z0-9-]+\.)+(?:com|net|org|io|app|dev|xyz|info|biz|me|co)(?:\/|\b))/iu;
+const MESSAGE_LINK_PATTERN =
+  /\b(?:https?:\/\/|www\.|(?:[a-z0-9-]+\.)+(?:com|net|org|io|app|dev|xyz|info|biz|me|co)(?:\/|\b))/iu;
 
 const ContactMe = () => {
   const [formData, setFormData] = useState({
@@ -70,13 +12,13 @@ const ContactMe = () => {
     message: "",
     website: "",
   });
-  const [status, setStatus]             = useState(null);
+  const [status, setStatus] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
-  const sectionRef                      = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReduced) {
@@ -95,7 +37,7 @@ const ContactMe = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     sectionRef.current
@@ -131,7 +73,13 @@ const ContactMe = () => {
       const response = await sendContactMessage(formData);
       if (response.success) {
         setStatus("success");
-        setFormData({ name: "", email: "", phone: "", message: "", website: "" });
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          message: "",
+          website: "",
+        });
       } else {
         setStatus("error");
         setErrorMessage(response.error || "Something went wrong.");
@@ -142,50 +90,85 @@ const ContactMe = () => {
     }
   };
 
+  const [copyStatus, setCopyStatus] = useState("");
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("fadel.m200@gmail.com");
+      setCopyStatus("Email address copied");
+    } catch {
+      setCopyStatus("fadel.m200@gmail.com");
+    }
+  };
   return (
-    <section className="cm-section" ref={sectionRef}>
-      <div className="cm-inner">
-
-        {/* ── Left ── */}
-        <div className="cm-left">
-                                        {/* <span
-                                          className="cm-reveal cm-avail"
-                                          style={{ "--d": "0ms" }}
-                                        >
-                                          <span className="cm-avail-dot" aria-hidden="true" />
-                                          Open to opportunities
-                                        </span> */}
-
-          <h1
-            className="cm-reveal cm-heading"
-            style={{ "--d": "80ms" }}
-          >
-            Let's build<br />
-            <em>something</em><br />
-            great.
-          </h1>
-
-          <p
-            className="cm-reveal cm-desc"
-            style={{ "--d": "180ms" }}
-          >
-            Have a project in mind or just want to say hi?
-            <br />
-            My inbox is always open.
-          </p>
-
-          <ContactLinks variant="desktop" />
-        </div>
-
-        {/* ── Right ── */}
-        <div className="cm-right">
-          <form className="cm-form" onSubmit={handleSubmit}>
+    <>
+      <section
+        className="section contact-section"
+        id="contactme"
+        ref={sectionRef}
+      >
+        <div className="wrap contact-layout">
+          <div className="heading-copy cm-left">
+            <h2 className="cm-reveal" style={{ "--d": "80ms" }}>
+              Let's build
+              <br />
+              something
+              <br />
+              <em>great</em>
+            </h2>
+            <p className="cm-reveal" style={{ "--d": "170ms" }}>
+              Have a project in mind or just want to say hi?
+              <br />
+              My inbox is always open.
+            </p>
+            <a
+              className="email cm-reveal"
+              href="mailto:fadel.m200@gmail.com"
+              style={{ "--d": "260ms" }}
+            >
+              <svg className="icon" aria-hidden="true">
+                <use href="#mail" />
+              </svg>
+              fadel.m200@gmail.com
+            </a>
+            <div className="social-links cm-reveal" style={{ "--d": "350ms" }}>
+              <a
+                href="https://www.linkedin.com/in/fadel-mohammad-b70662151"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cm-reveal"
+                style={{ "--d": "440ms" }}
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/Fadelm300"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cm-reveal"
+                style={{ "--d": "530ms" }}
+              >
+                GitHub
+              </a>
+              <button data-copy type="button" onClick={copyEmail}>
+                Copy email
+              </button>
+            </div>
+          </div>
+          <form className="contact-form cm-right" onSubmit={handleSubmit}>
             <div className="cm-honeypot" aria-hidden="true">
               <label htmlFor="cm-website">Website</label>
-              <input id="cm-website" type="text" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+              <input
+                id="cm-website"
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+              />
             </div>
 
-            <div className="cm-reveal cm-field" style={{ "--d": "100ms" }}>
+            <div className="cm-reveal field" style={{ "--d": "100ms" }}>
               <label htmlFor="cm-name">Full Name</label>
               <input
                 id="cm-name"
@@ -200,7 +183,7 @@ const ContactMe = () => {
               />
             </div>
 
-            <div className="cm-reveal cm-field" style={{ "--d": "190ms" }}>
+            <div className="cm-reveal field" style={{ "--d": "190ms" }}>
               <label htmlFor="cm-email">Email Address</label>
               <input
                 id="cm-email"
@@ -214,7 +197,7 @@ const ContactMe = () => {
               />
             </div>
 
-            <div className="cm-reveal cm-field" style={{ "--d": "280ms" }}>
+            <div className="cm-reveal field" style={{ "--d": "280ms" }}>
               <label htmlFor="cm-phone">
                 Phone <span className="cm-optional">(optional)</span>
               </label>
@@ -227,12 +210,12 @@ const ContactMe = () => {
                 onChange={handleChange}
                 minLength={5}
                 maxLength={25}
-                pattern="[+0-9 ().-]*"
+                pattern={String.raw`[+0-9 .\(\)\-]*`}
                 title="Use numbers, spaces, parentheses, dots, plus signs, or hyphens only."
               />
             </div>
 
-            <div className="cm-reveal cm-field" style={{ "--d": "370ms" }}>
+            <div className="cm-reveal field" style={{ "--d": "370ms" }}>
               <label htmlFor="cm-message">Message</label>
               <textarea
                 id="cm-message"
@@ -246,43 +229,40 @@ const ContactMe = () => {
               />
             </div>
 
-            <div
-              className="cm-reveal cm-submit-row"
-              style={{ "--d": "460ms" }}
-            >
+            <div className="cm-reveal cm-submit-row" style={{ "--d": "460ms" }}>
               <button
                 type="submit"
                 className={[
-                  "cm-btn",
+                  "button primary",
                   status === "loading" ? "cm-btn--loading" : "",
                   status === "success" ? "cm-btn--success" : "",
-                ].filter(Boolean).join(" ")}
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 disabled={status === "loading"}
               >
                 <span className="cm-btn-label">
                   {status === "loading"
                     ? "Sending…"
                     : status === "success"
-                    ? "Message sent ✓"
-                    : "Send Message"}
+                      ? "Message sent ✓"
+                      : "Send message"}
                 </span>
-                {status !== "loading" && status !== "success" && (
-                  <span className="cm-btn-arrow" aria-hidden="true">→</span>
-                )}
               </button>
 
               {status === "error" && (
-                <p className="cm-error" role="alert">{errorMessage}</p>
+                <p className="cm-error" role="alert">
+                  {errorMessage}
+                </p>
               )}
             </div>
           </form>
-
-          <ContactLinks variant="mobile" />
         </div>
-
+      </section>
+      <div className="toast" role="status" aria-live="polite">
+        {copyStatus}
       </div>
-    </section>
+    </>
   );
 };
-
 export default ContactMe;

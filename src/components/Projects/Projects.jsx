@@ -1,80 +1,18 @@
-import React, { useEffect, useRef } from "react";
+import EMImgImage from "../../assets/Projectsimg/EM_img.webp";
+import carsBlogImage from "../../assets/Projectsimg/carsBlog.webp";
+import pharmacyImage from "../../assets/Projectsimg/pharmacy.webp";
+import quizappImage from "../../assets/Projectsimg/quizapp.webp";
+import mahjongHandGameImage from "../../assets/Projectsimg/mahjong-hand-game.webp";
+import xoAIImage from "../../assets/Projectsimg/xo-AI.webp";
+import cardmatchImage from "../../assets/Projectsimg/cardmatch.webp";
 import "./Projects.css";
-import pharmacyImg from "../../assets/Projectsimg/pharmacy.webp";
-import uniclubImg from "../../assets/Projectsimg/uni1.webp";
-import quizAppImg from "../../assets/Projectsimg/quizapp.webp";
-import carsBlog from "../../assets/Projectsimg/carsBlog.webp";
-import xoaiImg from "../../assets/Projectsimg/xo-AI.webp";
-import cardMatchImg from "../../assets/Projectsimg/cardmatch.webp";
-import EmployeeManagementSystem from "../../assets/Projectsimg/EM_img.webp";
-import insightBoardImg from "../../assets/Projectsimg/insightboard.webp";
-import mahjongHandGameImg from "../../assets/Projectsimg/mahjong-hand-game.webp";
-const projectImageDimensions = {
-  [pharmacyImg]: { width: 600, height: 900 },
-  [uniclubImg]: { width: 600, height: 813 },
-  [quizAppImg]: { width: 600, height: 600 },
-  [carsBlog]: { width: 600, height: 900 },
-  [xoaiImg]: { width: 600, height: 600 },
-  [cardMatchImg]: { width: 600, height: 600 },
-  [EmployeeManagementSystem]: { width: 600, height: 600 },
-  [insightBoardImg]: { width: 600, height: 750 },
-  [mahjongHandGameImg]: { width: 600, height: 900 },
-};
-const projects = [
-  {
-    name: "UniClub",
-    img: uniclubImg,
-    link: "https://github.com/Fadelm300/UniClub-frontend",
-  },
-  {
-    name: "Employee Management System",
-    img: EmployeeManagementSystem,
-    link: "https://github.com/Fadelm300/EmployeeManagementSystem-frontend",
-  },
-  {
-    name: "InsightBoard",
-    img: insightBoardImg,
-    link: "https://github.com/Fadelm300/insightboard",
-  },
-  {
-    name: "Mahjong Hand Game",
-    img: mahjongHandGameImg,
-    link: "https://github.com/Fadelm300/mahjong-hand-betting-game",
-  },
-  {
-    name: "Quiz App",
-    img: quizAppImg,
-    link: "https://github.com/HaroonAlnhdi/Quizz_App",
-  },
-  {
-    name: "Blog",
-    img: carsBlog,
-    link: "https://github.com/Fadelm300/Car-Blogs",
-  },
-  // {
-  //   name: "Card Match",
-  //   img: cardMatchImg,
-  //   link: "https://github.com/Fadelm300/Memory_cards_Game",
-  // },
-  {
-    name: "XO AI",
-    img: xoaiImg,
-    link: "https://github.com/Fadelm300/tic-tac-toe",
-  },
- 
-  {
-    name: "Pharmacy",
-    img: pharmacyImg,
-    link: "https://github.com/Fadelm300/pharmacy_489",
-  },
-];
-
-const Projects = () => {
+import { useEffect, useRef, useState } from "react";
+export default function Projects() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReduced) {
@@ -93,7 +31,7 @@ const Projects = () => {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.08 },
     );
 
     sectionRef.current
@@ -103,72 +41,500 @@ const Projects = () => {
     return () => observer.disconnect();
   }, []);
 
+  const [filter, setFilter] = useState("all");
   return (
-    <section className="prj-section" ref={sectionRef}>
-      <div className="prj-inner">
-
-        {/* Header */}
-        <div className="prj-header">
-          <span
-            className="prj-reveal prj-label"
+    <section
+      className="section projects-section"
+      id="projects"
+      ref={sectionRef}
+    >
+      <div className="wrap">
+        <div className="section-head prj-header">
+          <h2
+            className="projects-display-title prj-reveal"
             style={{ "--d": "0ms" }}
           >
-            Work
-          </span>
-          <h1
-            className="prj-reveal prj-title"
-            style={{ "--d": "80ms" }}
-          >
-            Projects
-          </h1>
-          <p
-            className="prj-reveal prj-subtitle"
-            style={{ "--d": "160ms" }}
-          >
-            A selection of web apps and tools I have built  from full-stack
-            platforms to interactive games.
+            Selected <em>projects</em>
+          </h2>
+          <p className="prj-reveal" style={{ "--d": "80ms" }}>
+            Two deployed applications. More projects and their source code
+            below.
           </p>
         </div>
-
-        {/* Grid */}
-        <div className="prj-grid">
-          {projects.map((project, i) => (
+        <div className="projects">
+          <article className="project prj-reveal" style={{ "--d": "200ms" }}>
             <a
-              key={i}
-              href={project.link}
+              className="project-media"
+              href="https://insightboard-one.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="prj-reveal prj-card"
-              style={{ "--d": `${200 + i * 70}ms` }}
-              aria-label={`View ${project.name} on GitHub`}
+              aria-label="Open InsightBoard live website"
             >
-              {/* Portrait image */}
-              <div className="prj-img-wrap">
-                <img src={project.img}
-                 alt={`${project.name} project preview`}
-                 className="prj-img"
-                 width={projectImageDimensions[project.img].width} 
-                 height={projectImageDimensions[project.img].height}
-                 loading="lazy" 
-                 decoding="async" />
-                {/* Hover overlay */}
-                <div className="prj-overlay" aria-hidden="true">
-                  <span className="prj-cta">View on GitHub →</span>
+              <div className="browser-line">
+                <span className="browser-dots" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </span>
+                <span>insightboard-one.vercel.app</span>
+                <span>Live website</span>
+              </div>
+              <img
+                src="/refined/insightboard-dashboard.webp"
+                alt="InsightBoard CRM dashboard screenshot"
+                className=""
+                width="1518"
+                height="954"
+                loading="lazy"
+              />
+            </a>
+            <div className="project-info">
+              <div className="project-title">
+                <h3>InsightBoard</h3>
+                <span className="project-kind">Business application</span>
+              </div>
+              <p>
+                A CRM that brings clients, deals, project delivery, payments,
+                and expenses into one workspace.
+              </p>
+              <div className="project-tech">
+                <span>Next.js</span>
+                <span>TypeScript</span>
+                <span>Material UI</span>
+                <span>MongoDB</span>
+              </div>
+              <div className="project-actions">
+                <a
+                  className="button cyan"
+                  href="https://insightboard-one.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit website
+                </a>
+                <a
+                  className="text-link"
+                  href="https://github.com/Fadelm300/insightboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg className="icon" aria-hidden="true">
+                    <use href="#github" />
+                  </svg>{" "}
+                  Source code
+                </a>
+              </div>
+            </div>
+          </article>
+          <article className="project prj-reveal" style={{ "--d": "270ms" }}>
+            <a
+              className="project-media"
+              href="https://uni-club-frontend.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open UniClub live website"
+            >
+              <div className="browser-line">
+                <span className="browser-dots" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </span>
+                <span>uni-club-frontend.vercel.app</span>
+                <span>Live website</span>
+              </div>
+              <img
+                src="/refined/uniclub-screen.png"
+                alt="UniClub deployed website screenshot"
+                className=""
+                width="600"
+                height="600"
+                loading="lazy"
+              />
+            </a>
+            <div className="project-info">
+              <div className="project-title">
+                <h3>UniClub</h3>
+                <span className="project-kind">University platform</span>
+              </div>
+              <p>
+                A space for university students to share course channels, posts,
+                discussions, and academic resources.
+              </p>
+              <div className="project-tech">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>Express</span>
+                <span>MongoDB</span>
+              </div>
+              <div className="project-actions">
+                <a
+                  className="button cyan"
+                  href="https://uni-club-frontend.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit website
+                </a>
+                <a
+                  className="text-link"
+                  href="https://github.com/Fadelm300/UniClub-frontend"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg className="icon" aria-hidden="true">
+                    <use href="#github" />
+                  </svg>{" "}
+                  Source code
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <details
+          className="other-projects prj-reveal"
+          id="other-projects"
+          style={{ "--d": "180ms" }}
+        >
+          <summary>
+            <span className="other-title">Other projects</span>
+            <span className="other-count">8 projects</span>
+            <span className="other-toggle" aria-hidden="true">
+              +
+            </span>
+          </summary>
+          <div
+            className="project-filters"
+            role="group"
+            aria-label="Filter additional projects"
+          >
+            <button
+              type="button"
+              data-project-filter="all"
+              onClick={() => setFilter("all")}
+              aria-pressed={filter === "all"}
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-project-filter="application"
+              onClick={() => setFilter("application")}
+              aria-pressed={filter === "application"}
+            >
+              Applications &amp; APIs
+            </button>
+            <button
+              type="button"
+              data-project-filter="game"
+              onClick={() => setFilter("game")}
+              aria-pressed={filter === "game"}
+            >
+              Games
+            </button>
+          </div>
+          <ul className="project-archive">
+            <li
+              className="archive-project"
+              data-project-kind="application"
+              hidden={filter !== "all" && filter !== "application"}
+            >
+              <div className="archive-picture">
+                <img
+                  src="/refined/gate-checkout.jpg"
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
+              </div>
+              <div className="archive-content">
+                <h3>Gate-E checkout</h3>
+                <p>
+                  PHP checkout, payment API verification, and MySQL payment
+                  records.
+                </p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/Fadelm300/gatee-checkout"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
                 </div>
               </div>
-
-              {/* Footer */}
-              <div className="prj-footer">
-                <span className="prj-name">{project.name}</span>
-                <span className="prj-icon" aria-hidden="true">↗</span>
+            </li>
+            <li
+              className="archive-project"
+              data-project-kind="application"
+              hidden={filter !== "all" && filter !== "application"}
+            >
+              <div className="archive-picture">
+                <img
+                  src={EMImgImage}
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
               </div>
-            </a>
-          ))}
+              <div className="archive-content">
+                <h3>Employee Management System</h3>
+                <p>
+                  Employee records and JWT authentication, with Laravel and
+                  CodeIgniter APIs.
+                </p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/Fadelm300/EmployeeManagementSystem-frontend"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Front end
+                  </a>
+                  <a
+                    href="https://github.com/Fadelm300/EmployeeManagementSystem-backend"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Laravel API
+                  </a>
+                  <a
+                    href="https://github.com/Fadelm300/employee-api-v2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    CodeIgniter API
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li
+              className="archive-project"
+              data-project-kind="application"
+              hidden={filter !== "all" && filter !== "application"}
+            >
+              <div className="archive-picture">
+                <img
+                  src={carsBlogImage}
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
+              </div>
+              <div className="archive-content">
+                <h3>Car Blogs</h3>
+                <p>
+                  Car articles and account features built with Node.js, Express,
+                  EJS, and MongoDB.
+                </p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/Fadelm300/Car-Blogs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li
+              className="archive-project"
+              data-project-kind="application"
+              hidden={filter !== "all" && filter !== "application"}
+            >
+              <div className="archive-picture">
+                <img
+                  src={pharmacyImage}
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
+              </div>
+              <div className="archive-content">
+                <h3>Pharmacy Management</h3>
+                <p>
+                  Medicines, stock, suppliers, invoices, and sales with PHP and
+                  MySQL.
+                </p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/Fadelm300/pharmacy_489"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li
+              className="archive-project"
+              data-project-kind="game"
+              hidden={filter !== "all" && filter !== "game"}
+            >
+              <div className="archive-picture">
+                <img
+                  src={quizappImage}
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
+              </div>
+              <div className="archive-content">
+                <h3>Quiz App</h3>
+                <p>A mobile quiz application built with Flutter.</p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/HaroonAlnhdi/Quizz_App"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li
+              className="archive-project"
+              data-project-kind="game"
+              hidden={filter !== "all" && filter !== "game"}
+            >
+              <div className="archive-picture">
+                <img
+                  src={mahjongHandGameImage}
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
+              </div>
+              <div className="archive-content">
+                <h3>Mahjong Hand Game</h3>
+                <p>
+                  A Mahjong hand prediction game built with Next.js and
+                  TypeScript.
+                </p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/Fadelm300/mahjong-hand-betting-game"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://fadelm300.github.io/mahjong-hand-betting-game/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live demo
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li
+              className="archive-project"
+              data-project-kind="game"
+              hidden={filter !== "all" && filter !== "game"}
+            >
+              <div className="archive-picture">
+                <img
+                  src={xoAIImage}
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
+              </div>
+              <div className="archive-content">
+                <h3>XO AI</h3>
+                <p>A tic-tac-toe game.</p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/Fadelm300/tic-tac-toe"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://tic-tac-toe-self-six.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live demo
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li
+              className="archive-project"
+              data-project-kind="game"
+              hidden={filter !== "all" && filter !== "game"}
+            >
+              <div className="archive-picture">
+                <img
+                  src={cardmatchImage}
+                  alt=""
+                  className=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                />
+              </div>
+              <div className="archive-content">
+                <h3>Memory Cards</h3>
+                <p>A card-matching memory game.</p>
+                <div className="archive-links">
+                  <a
+                    href="https://github.com/Fadelm300/Memory_cards_Game"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://memory-cards-game-five.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live demo
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <p className="archive-status" aria-live="polite">
+            {filter === "all" ? 8 : 4} projects shown
+          </p>
+        </details>
+        <div className="github-more">
+          <a
+            className="text-link"
+            href="https://github.com/Fadelm300?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore more on GitHub{" "}
+            <svg className="icon" aria-hidden="true">
+              <use href="#github" />
+            </svg>
+          </a>
         </div>
-
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

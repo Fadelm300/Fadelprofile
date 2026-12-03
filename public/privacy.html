@@ -1,140 +1,854 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Privacy Policy for Fadel Moussa's portfolio and contact form." />
-  <title>Privacy Policy | Fadel Moussa</title>
-  <style>
-    @font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-    @font-face { font-family: "DM Serif Display"; src: url("/fonts/dm-serif-400.woff2") format("woff2"); font-style: normal; font-display: swap; }
-    @font-face { font-family: "DM Serif Display"; src: url("/fonts/dm-serif-italic-400.woff2") format("woff2"); font-style: italic; font-display: swap; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Privacy policy for Fadel Moussa’s portfolio and contact form."
+    />
+    <meta name="theme-color" content="#faf8f3" />
+    <title>Privacy Policy | Fadel Moussa</title>
+    <style>
+      @font-face {
+        font-family: DM;
+        src: url("/fonts/dm-sans-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: DM;
+        src: url("/fonts/dm-sans-500.woff2") format("woff2");
+        font-weight: 500 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Display;
+        src: url("/fonts/dm-serif-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Display;
+        src: url("/fonts/dm-serif-italic-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.7 DM,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a,
+      button,
+      input,
+      textarea {
+        -webkit-tap-highlight-color: #c5f4fb;
+        touch-action: manipulation;
+      }
+      a,
+      button {
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      a:hover {
+        color: var(--blue);
+      }
+      ::selection {
+        background: #b5eaf3;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: Display, Georgia, serif;
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(42px, 4.5vw, 66px);
+      }
+      h3 {
+        font-size: 20px;
+        line-height: 1.4;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      p {
+        color: var(--muted);
+      }
+      em {
+        font-weight: 400;
+        color: var(--soft);
+      }
+      .wrap {
+        width: min(1160px, calc(100% - 100px));
+        margin-inline: auto;
+      }
+      .symbol-defs {
+        display: none;
+      }
+      .icon {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        flex-shrink: 0;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 20px;
+        z-index: 100;
+        background: var(--ink);
+        color: var(--surface);
+        padding: 12px 20px;
+      }
+      .skip:focus {
+        top: 10px;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--dark);
+      }
+      .nav {
+        height: 82px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+      }
+      .brand {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+      }
+      .brand img {
+        width: 43px;
+        height: 47px;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 7px;
+      }
+      .brand span {
+        font:
+          22px Display,
+          Georgia,
+          serif;
+        letter-spacing: -0.02em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 23px;
+        align-items: center;
+      }
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 14px;
+      }
+      .nav-links a:hover,
+      .nav-links a[aria-current] {
+        color: var(--cyan);
+      }
+      .nav-links a[aria-current] {
+        text-underline-offset: 9px;
+        text-decoration-thickness: 2px;
+      }
+      .nav-social {
+        display: flex;
+        gap: 9px;
+      }
+      .nav-social a {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #44566c;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+      .nav-social a:hover {
+        border-color: var(--cyan);
+      }
+      .menu {
+        display: none;
+        background: transparent;
+        border: 1px solid #526278;
+        border-radius: 7px;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+      }
+      .footer {
+        background: var(--bg);
+      }
+      .footer-inner {
+        border-top: 1px solid var(--line);
+        padding: 21px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 22px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .footer a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      @media (max-width: 1100px) {
+        .wrap {
+          width: calc(100% - 64px);
+        }
+        .brand span {
+          display: none;
+        }
+        .nav-links {
+          gap: 20px;
+        }
+      }
+      @media (max-width: 760px) {
+        html {
+          scroll-padding-top: 85px;
+        }
+        .wrap {
+          width: calc(100% - 40px);
+        }
+        .nav {
+          height: 72px;
+        }
+        .brand span {
+          display: block;
+          font-size: 20px;
+        }
+        .brand img {
+          width: 34px;
+          height: 39px;
+        }
+        .nav-social {
+          display: none;
+        }
+        .menu {
+          display: grid;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 72px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 6px;
+          padding: 20px;
+          background: var(--dark);
+          border-top: 1px solid #34465d;
+        }
+        .nav-links a {
+          padding: 8px 12px;
+          font-size: 17px;
+        }
+        .footer-inner {
+          flex-wrap: wrap;
+          gap: 3px 20px;
+        }
+        .footer-inner span {
+          flex-basis: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
 
-    :root { --ink: #101827; --text: #292929; --muted: #888; --line: #dedede; --paper: #fbfbfa; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--text); font-family: "DM Sans", Arial, sans-serif; }
-
-    .site-header { background: var(--ink); color: #fff; }
-    .nav { width: min(1800px, calc(100% - 6rem)); min-height: 120px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-    .brand img { display: block; width: 84px; height: 84px; object-fit: contain; background: #fff; }
-    .nav a { color: #fff; text-decoration: none; font-size: 1rem; }
-    .nav a:hover { color: #bae6fd; }
-    .back-link { padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.45); }
-
-    main { width: min(1500px, calc(100% - 6rem)); margin: auto; }
-    .hero { min-height: 570px; padding: 8rem 0 6rem; display: grid; grid-template-columns: 1.05fr .95fr; align-items: end; gap: 7rem; border-bottom: 1px solid var(--line); }
-    .eyebrow { margin: 0 0 2rem; color: #999; font-size: .8rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
-    h1 { margin: 0; color: #090909; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(5rem, 10vw, 9.5rem); font-weight: 400; line-height: .8; letter-spacing: -.035em; }
-    h1 em { color: #999; font-weight: 400; }
-    .hero-copy { max-width: 540px; margin: 0 0 .5rem; color: #666; font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.65; }
-
-    .policy { padding: 7rem 0 9rem; display: grid; grid-template-columns: 330px 1fr; gap: clamp(4rem, 9vw, 10rem); }
-    .summary { align-self: start; position: sticky; top: 2rem; }
-    .summary-label { margin: 0 0 1.2rem; color: #999; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
-    .summary h2 { margin: 0 0 1.5rem; color: #111; font-family: "DM Serif Display", Georgia, serif; font-size: 2.25rem; font-weight: 400; line-height: 1.1; }
-    .summary p { margin: 0 0 2rem; color: #777; line-height: 1.75; }
-    .summary-meta { padding-top: 1.5rem; border-top: 1px solid var(--line); }
-    .summary-meta span { display: block; margin-bottom: .4rem; color: #999; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
-    .summary-meta a { color: #111; text-underline-offset: 4px; }
-
-    .policy-section { display: grid; grid-template-columns: 65px 1fr; gap: 1.5rem; padding: 0 0 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--line); }
-    .number { color: #aaa; font-family: "DM Serif Display", Georgia, serif; font-size: 1.15rem; }
-    .policy-section h2 { margin: 0 0 1rem; color: #111; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; }
-    .policy-section p { max-width: 780px; margin: 0; color: #666; font-size: 1.05rem; line-height: 1.8; }
-    .policy-section a { color: #111; text-underline-offset: 4px; }
-
-    footer { padding: 2rem 3rem; background: var(--ink); color: rgba(255,255,255,.65); display: flex; justify-content: space-between; gap: 2rem; font-size: .8rem; }
-    footer a { color: #fff; text-decoration: none; }
-
-    @media (max-width: 850px) {
-      .nav, main { width: min(100% - 2rem, 700px); }
-      .nav { min-height: 88px; }
-      .brand img { width: 58px; height: 58px; }
-      .hero { min-height: auto; padding: 6rem 0 4rem; grid-template-columns: 1fr; gap: 3.5rem; }
-      h1 { font-size: clamp(4.7rem, 23vw, 8rem); }
-      .policy { padding: 5rem 0 6rem; grid-template-columns: 1fr; gap: 5rem; }
-      .summary { position: static; }
-    }
-
-    @media (max-width: 520px) {
-      footer { padding: 1.5rem 1rem; flex-direction: column; }
-      .policy-section { grid-template-columns: 1fr; gap: .8rem; }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="Privacy navigation">
-      <a class="brand" href="/" aria-label="Fadel Moussa home"><img src="/fadel-logo.webp" width="128" height="128" alt="Fadel Web logo" /></a>
-      <a class="back-link" href="/">Back to portfolio ↗</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Legal · Privacy</p>
-        <h1>Privacy<br /><em>Policy.</em></h1>
-      </div>
-      <p class="hero-copy">A clear explanation of what happens to the information you send through my portfolio contact form.</p>
-    </section>
-
-    <section class="policy">
-      <aside class="summary">
-        <p class="summary-label">The short version</p>
-        <h2>Your message is used only to reply.</h2>
-        <p>No contact-form database, advertising profile, or mailing list is created.</p>
-        <div class="summary-meta">
-          <span>Effective date</span>
-          <p>21 July 2026</p>
-          <span>Privacy contact</span>
-          <a href="mailto:fadel.m200@gmail.com">fadel.m200@gmail.com</a>
+      @font-face {
+        font-family: GreatVibes;
+        src: url("/fonts/great-vibes.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Manrope;
+        src: url("/fonts/manrope.ttf") format("truetype");
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --panel: #fbf7ef;
+        --ink: #292925;
+        --muted: #65625b;
+        --soft: #696257;
+        --line: #d9d0c3;
+        --cyan: #e5d8c5;
+        --blue: #725731;
+        --dark: #faf8f3;
+      }
+      body {
+        font-family: Manrope, DM, sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Manrope, DM, sans-serif;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: clamp(34px, 4vw, 48px);
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      h3 {
+        font-weight: 600;
+      }
+      ::selection {
+        background: #e1d4bf;
+        color: #282722;
+      }
+      :focus-visible {
+        outline: 3px solid #866733;
+        outline-offset: 5px;
+      }
+      .site-header {
+        color: var(--ink);
+        background: var(--dark);
+      }
+      .brand span {
+        font-family: Manrope, DM, sans-serif;
+        font-size: 19px;
+        font-weight: 650;
+        color: var(--ink);
+      }
+      .nav-links a {
+        color: #514d44;
+      }
+      .nav-links a[aria-current] {
+        color: #45391f;
+        background: #dfd2bc;
+        text-decoration: none;
+        border-radius: 7px;
+      }
+      .nav-links a {
+        padding: 5px 10px;
+      }
+      .nav-links {
+        gap: 5px;
+      }
+      .nav-social a {
+        color: #514d44;
+        border-color: #c8baa5;
+      }
+      .nav-social a:hover {
+        color: #302a21;
+        border-color: #8c7655;
+      }
+      .menu {
+        border-color: #c5b79f;
+        color: var(--ink);
+      }
+      .brand img {
+        border-radius: 8px;
+      }
+      .nav {
+        gap: 20px;
+      }
+      .footer-inner {
+        border-top: 0;
+      }
+      .privacy-main {
+        padding: 65px 0 80px;
+      }
+      .privacy-hero {
+        max-width: 760px;
+        padding-bottom: 42px;
+      }
+      .privacy-hero h1 {
+        font-size: clamp(40px, 5vw, 64px);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.04em;
+      }
+      .privacy-hero p {
+        margin-top: 20px;
+        max-width: 630px;
+      }
+      .privacy-meta {
+        font-size: 13px;
+        color: #756d61;
+        margin-top: 20px;
+      }
+      .privacy-layout {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 760px);
+        gap: 70px;
+        align-items: start;
+      }
+      .privacy-nav {
+        position: sticky;
+        top: 115px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .privacy-nav a {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        color: #6c5a3b;
+      }
+      .privacy-nav a:hover {
+        text-decoration: underline;
+      }
+      .policy-section {
+        scroll-margin-top: 110px;
+        margin-bottom: 34px;
+      }
+      .policy-section h2 {
+        font-size: 23px;
+        line-height: 1.4;
+        letter-spacing: -0.025em;
+        margin-bottom: 12px;
+      }
+      .policy-section p {
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 72ch;
+      }
+      .policy-section a {
+        text-decoration: underline;
+        color: #725731;
+      }
+      @media (max-width: 1100px) {
+        .nav {
+          gap: 15px;
+        }
+        .nav-links a {
+          padding: 5px 8px;
+        }
+        .privacy-layout {
+          gap: 40px;
+        }
+      }
+      @media (max-width: 760px) {
+        .brand span {
+          font-size: 17px;
+        }
+        .privacy-main {
+          padding: 38px 0 45px;
+        }
+        .privacy-layout {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .privacy-nav {
+          position: static;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 0 20px;
+        }
+        .privacy-nav a {
+          font-size: 12px;
+          min-height: 36px;
+        }
+        .privacy-hero {
+          padding-bottom: 25px;
+        }
+        .privacy-hero h1 {
+          font-size: 42px;
+        }
+        .privacy-hero p {
+          font-size: 15px;
+        }
+        .policy-section h2 {
+          font-size: 22px;
+        }
+        .policy-section p {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body class="privacy-page">
+    <svg
+      class="symbol-defs"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="code" viewBox="0 0 24 24">
+        <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18" />
+      </symbol>
+      <symbol id="menu-icon" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </symbol>
+      <symbol id="server" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="7" rx="2" />
+        <rect x="3" y="14" width="18" height="7" rx="2" />
+        <path d="M7 6.5h1M7 17.5h1M13 6.5h4M13 17.5h4" />
+      </symbol>
+      <symbol id="cloud" viewBox="0 0 24 24">
+        <path d="M7 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1-1 9Z" />
+      </symbol>
+      <symbol id="tools" viewBox="0 0 24 24">
+        <path
+          d="m14 6 4-4 4 4-4 4M5 22l-3-3L15 6l3 3ZM3 3l5 2-3 3ZM8 8l4 4M15 15l6 6"
+        />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+        <circle cx="12" cy="10" r="2" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          d="M9 19c-4 1-4-2-5-2m10 5v-4c0-1 .2-1.8-1-2 4-.5 6-2 6-6 0-1.5-.5-2.5-1-3 .2-1 .3-2-.4-3-1.2 0-2.3.5-3.3 1a12 12 0 0 0-6.6 0c-1-1-2-1-3.3-1-.7 1-.6 2-.4 3-.5.5-1 1.5-1 3 0 4 2 5.5 6 6-1 .2-1 1-1 2v4"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M7 10v7M7 7v.5M11 17v-7m0 3a3 3 0 0 1 6 0v4" />
+      </symbol></svg
+    ><a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav wrap">
+        <a href="/#about" class="brand" aria-label="Fadel Moussa home"
+          ><img
+            src="/fadel-logo.webp"
+            alt=""
+            class=""
+            width="600"
+            height="600"
+          /><span>Fadel Moussa</span></a
+        >
+        <nav class="nav-links" id="navigation" aria-label="Main navigation">
+          <a href="/#about">About</a><a href="/#skills">Skills</a
+          ><a href="/#projects">Projects</a
+          ><a href="/#certifications">Certifications</a
+          ><a href="/#education">Education</a><a href="/#contactme">Contact</a>
+        </nav>
+        <div class="nav-social">
+          <a
+            href="https://github.com/Fadelm300"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            ><svg class="icon" aria-hidden="true">
+              <use href="#github" /></svg></a
+          ><a
+            href="https://www.linkedin.com/in/fadel-mohammad-b70662151"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            ><svg class="icon" aria-hidden="true"><use href="#linkedin" /></svg
+          ></a>
         </div>
-      </aside>
-
-      <div>
-        <article class="policy-section">
-          <span class="number">01</span>
-          <div><h2>Information collected</h2><p>The form collects your name, email address, optional phone number, and message. An IP address may be processed temporarily to limit spam and repeated submissions.</p></div>
-        </article>
-
-        <article class="policy-section">
-          <span class="number">02</span>
-          <div><h2>How it is used</h2><p>Your information is used only to receive and respond to your inquiry. It is not used for advertising, profiling, newsletters, or unrelated marketing.</p></div>
-        </article>
-
-        <article class="policy-section">
-          <span class="number">03</span>
-          <div><h2>Delivery and storage</h2><p>The website does not save submissions in a dedicated database. The backend is hosted by Vercel, and Brevo delivers the message to my email inbox. The email may remain there until it is no longer needed.</p></div>
-        </article>
-
-        <article class="policy-section">
-          <span class="number">04</span>
-          <div><h2>Sharing</h2><p>Your personal information is not sold. It is processed only by the service providers needed to host the website and deliver your message.</p></div>
-        </article>
-
-        <article class="policy-section">
-          <span class="number">05</span>
-          <div><h2>Cookies</h2><p>This site does not currently use advertising or analytics cookies.</p></div>
-        </article>
-
-        <article class="policy-section">
-          <span class="number">06</span>
-          <div><h2>Security and choices</h2><p>The form uses HTTPS, validation, spam controls, and request limits. You may ask about, correct, or request deletion of information you submitted by emailing <a href="mailto:fadel.m200@gmail.com">fadel.m200@gmail.com</a>.</p></div>
-        </article>
-
-        <article class="policy-section">
-          <span class="number">07</span>
-          <div><h2>External links and updates</h2><p>GitHub, LinkedIn, and other external websites apply their own privacy policies. This page may be updated when the portfolio or its services change.</p></div>
-        </article>
+        <button
+          class="menu"
+          aria-label="Open navigation"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#menu-icon" /></svg>
+        </button>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>© 2026 Fadel Moussa. All rights reserved.</span>
-    <a href="/">Fadel Moussa · Portfolio ↗</a>
-  </footer>
-</body>
+    </header>
+    <main id="main" class="privacy-main wrap">
+      <div class="privacy-hero">
+        <h1>Privacy policy</h1>
+        <p>
+          How information submitted through the portfolio contact form is
+          handled.
+        </p>
+        <div class="privacy-meta">Effective 21 July 2026</div>
+      </div>
+      <div class="privacy-layout">
+        <nav class="privacy-nav" aria-label="Privacy policy contents">
+          <a href="#policy-0">Information collected</a
+          ><a href="#policy-1">How it is used</a
+          ><a href="#policy-2">Delivery and storage</a
+          ><a href="#policy-3">Sharing</a><a href="#policy-4">Cookies</a
+          ><a href="#policy-5">Security and choices</a
+          ><a href="#policy-6">External links and updates</a
+          ><a href="/#contactme">Back to contact</a>
+        </nav>
+        <div>
+          <section class="policy-section" id="policy-0">
+            <h2>Information collected</h2>
+            <p>
+              The form collects your name, email address, optional phone number,
+              and message. An IP address may be processed temporarily to limit
+              spam and repeated submissions.
+            </p>
+          </section>
+          <section class="policy-section" id="policy-1">
+            <h2>How it is used</h2>
+            <p>
+              Your information is used only to receive and respond to your
+              inquiry. It is not used for advertising, profiling, newsletters,
+              or unrelated marketing.
+            </p>
+          </section>
+          <section class="policy-section" id="policy-2">
+            <h2>Delivery and storage</h2>
+            <p>
+              The website does not save submissions in a dedicated database. The
+              backend is hosted by Vercel, and Brevo delivers the message to my
+              email inbox. The email may remain there until it is no longer
+              needed.
+            </p>
+          </section>
+          <section class="policy-section" id="policy-3">
+            <h2>Sharing</h2>
+            <p>
+              Your personal information is not sold. It is processed only by the
+              service providers needed to host the website and deliver your
+              message.
+            </p>
+          </section>
+          <section class="policy-section" id="policy-4">
+            <h2>Cookies</h2>
+            <p>
+              This site does not currently use advertising or analytics cookies.
+            </p>
+          </section>
+          <section class="policy-section" id="policy-5">
+            <h2>Security and choices</h2>
+            <p>
+              The form uses HTTPS, validation, spam controls, and request
+              limits. You may ask about, correct, or request deletion of
+              information you submitted by emailing
+              <a href="mailto:fadel.m200@gmail.com">fadel.m200@gmail.com</a>.
+            </p>
+          </section>
+          <section class="policy-section" id="policy-6">
+            <h2>External links and updates</h2>
+            <p>
+              GitHub, LinkedIn, and other external websites apply their own
+              privacy policies. This page may be updated when the portfolio or
+              its services change.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span
+          >© <span id="year"></span> Fadel Moussa. All rights reserved.</span
+        ><a href="/privacy.html">Privacy policy</a
+        ><a href="#main">Back to top</a>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector(".menu"),
+        nav = document.querySelector(".nav-links");
+      function closeMenu() {
+        nav.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.setAttribute("aria-label", "Open navigation");
+      }
+      menu.addEventListener("click", () => {
+        const open = menu.getAttribute("aria-expanded") !== "true";
+        nav.classList.toggle("open", open);
+        menu.setAttribute("aria-expanded", String(open));
+        menu.setAttribute(
+          "aria-label",
+          open ? "Close navigation" : "Open navigation",
+        );
+      });
+      nav
+        .querySelectorAll("a")
+        .forEach((a) => a.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          menu.getAttribute("aria-expanded") === "true"
+        ) {
+          closeMenu();
+          menu.focus();
+        }
+      });
+      const params = new URLSearchParams(location.search);
+      function state(key, value) {
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set(key, value);
+          history.replaceState(null, "", u);
+        } catch {}
+      }
+      function setSkill(n, save = false) {
+        if (
+          !Number.isInteger(n) ||
+          n < 0 ||
+          n >= document.querySelectorAll("[data-focus-tab]").length
+        )
+          n = 0;
+        document.querySelectorAll("[data-focus-tab]").forEach((b, i) => {
+          b.setAttribute("aria-selected", String(i === n));
+          b.tabIndex = i === n ? 0 : -1;
+        });
+        document
+          .querySelectorAll(".focus-panel")
+          .forEach((p, i) => (p.hidden = i !== n));
+        if (save) state("skills", n);
+      }
+      document.querySelectorAll("[data-focus-tab]").forEach((b, i, all) => {
+        b.addEventListener("click", () => setSkill(i, true));
+        b.addEventListener("keydown", (e) => {
+          let next;
+          if (e.key === "ArrowRight") next = (i + 1) % all.length;
+          if (e.key === "ArrowLeft") next = (i + all.length - 1) % all.length;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = all.length - 1;
+          if (next !== undefined) {
+            e.preventDefault();
+            all[next].focus();
+            setSkill(next, true);
+          }
+        });
+      });
+      if (document.querySelector("[data-focus-tab]"))
+        setSkill(Number(params.get("skills") || 0));
+      function filter(kind) {
+        let count = 0;
+        document.querySelectorAll("[data-project-kind]").forEach((p) => {
+          p.hidden = kind !== "all" && p.dataset.projectKind !== kind;
+          if (!p.hidden) count++;
+        });
+        document
+          .querySelectorAll("[data-project-filter]")
+          .forEach((b) =>
+            b.setAttribute(
+              "aria-pressed",
+              String(b.dataset.projectFilter === kind),
+            ),
+          );
+        const s = document.querySelector(".archive-status");
+        if (s) s.textContent = count + " projects shown";
+      }
+      document
+        .querySelectorAll("[data-project-filter]")
+        .forEach((b) =>
+          b.addEventListener("click", () => filter(b.dataset.projectFilter)),
+        );
+      document
+        .querySelectorAll("[data-year],#year")
+        .forEach((e) => (e.textContent = new Date().getFullYear()));
+      let timer;
+      function toast(text) {
+        const t = document.querySelector(".toast");
+        if (!t) return;
+        clearTimeout(timer);
+        t.textContent = text;
+        timer = setTimeout(() => (t.textContent = ""), 4500);
+      }
+      const copy = document.querySelector("[data-copy]");
+      if (copy)
+        copy.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("fadel.m200@gmail.com");
+            toast("Email address copied");
+          } catch {
+            toast("Copy: fadel.m200@gmail.com");
+          }
+        });
+      const form = document.querySelector(".contact-form");
+      if (form)
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const f = new FormData(form);
+          const body =
+            "Name: " +
+            f.get("name") +
+            "\nEmail: " +
+            f.get("email") +
+            "\nPhone: " +
+            f.get("phone") +
+            "\n\n" +
+            f.get("message");
+          location.href =
+            "mailto:fadel.m200@gmail.com?subject=" +
+            encodeURIComponent("Portfolio message from " + f.get("name")) +
+            "&body=" +
+            encodeURIComponent(body);
+        });
+      if (document.querySelector("main section[id]")) {
+        const observer = new IntersectionObserver(
+          (es) => {
+            es.forEach((e) => {
+              if (e.isIntersecting)
+                nav.querySelectorAll("a").forEach((a) => {
+                  if (a.hash === "#" + e.target.id)
+                    a.setAttribute("aria-current", "location");
+                  else a.removeAttribute("aria-current");
+                });
+            });
+          },
+          { rootMargin: "-15% 0px -65% 0px" },
+        );
+        document
+          .querySelectorAll("main section[id]")
+          .forEach((s) => observer.observe(s));
+      }
+    </script>
+  </body>
 </html>
