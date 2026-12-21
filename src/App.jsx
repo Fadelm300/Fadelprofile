@@ -182,8 +182,8 @@ export default function App() {
       <footer className="footer">
         <div className="wrap footer-inner">
           <span>
-            © <span id="year">{new Date().getFullYear()}</span> Fadel Moussa.
-            All rights reserved.
+            © <span id="year">{new Date().getFullYear()}</span> Fadel Moussa (
+            <bdi lang="ar" dir="rtl">فاضل موسى</bdi>). All rights reserved.
           </span>
           {isPrivacy ? (
             <a href="/">Back to portfolio</a>
