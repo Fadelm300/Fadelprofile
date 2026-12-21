@@ -524,7 +524,7 @@ export default function Projects() {
         <div className="github-more">
           <a
             className="text-link"
-            href="https://github.com/Fadelm300?tab=repositories"
+            href="https://github.com/Fadelm300"
             target="_blank"
             rel="noopener noreferrer"
           >
